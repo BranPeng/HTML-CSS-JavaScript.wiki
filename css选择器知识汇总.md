@@ -134,7 +134,7 @@ GOOD
 解释：同第一条，但如果你定义了多个.red，而且在不同的元素下是样式不一样，则不能去掉，比如你css文件中定义如下：
 
 1. p.red{color:red;}  
-2. span.red{color:#ff00ff} 
+2. span.red{color:#ff00ff}   
 如果是这样定义的就不要去掉，去掉后就会混淆，不过建议最好不要这样写
 
 * **尽量少使用层级关系**
@@ -169,6 +169,125 @@ GOOD
 兼容性
 
 * IE6+
+
+* Firefox
+
+* Chrome
+
+* Safari
+
+* Opera
+
+**2. #X**
+#container {
+   width: 960px;
+   margin: auto;
+}
+在选择器中使用`#`可以用id来定位某个元素。大家通常都会这么使用，然后使用的时候大家还是得相当小心的。
+需要问自己一下：我是不是必须要给这个元素来赋值个id来定位它呢？
+
+`id`选择器是很严格的并且你没办法去复用它。如果可能的话，首先试试用标签名字，HTML5中的新元素，或者是伪类。
+
+
+兼容性
+
+* IE6+
+
+* Firefox
+
+* Chrome
+
+* Safari
+
+* Opera
+
+**3. .X**
+.error {
+  color: red;
+}
+这是个`class`选择器。它跟`id`选择器不同的是，它可以定位多个元素。当你想对多个元素进行样式修饰的时候就可以使用`class`。当你要对某个特定的元素进行修饰那就是用`id`来定位它。
+
+
+兼容性
+
+* IE6+
+
+* Firefox
+
+* Chrome
+
+* Safari
+
+* Opera
+
+**4. X Y**
+li a {
+  text-decoration: none;
+}
+下一个常用的就是`descendant`选择器。如果你想更加具体的去定位元素，你可以使用它。例如，假如，你不需要定位所有的`a`元素，而只需要定位`li`标签下的`a`标签？这时候你就需要使用`descendant`选择器了。
+
+专家提示：如果你的选择器像`X Y Z A B.error`这样，那你就错了。时刻都提醒自己，是否真的需要对那么多元素修饰。
+
+
+兼容性
+
+* IE6+
+
+* Firefox
+
+* Chrome
+
+* Safari
+
+* Opera
+
+**5. X**
+a { color: red; }
+ul { margin-left: 0; }
+如果你想定位页面上所有的某标签，不是通过`id`或者是&#8217;class&#8217;，这简单，直接使用类型选择器。
+
+
+兼容性
+
+* IE6+
+
+* Firefox
+
+* Chrome
+
+* Safari
+
+* Opera
+
+**6. X:visited 和 X:link**
+a:link {color:red;}
+a:visited {color: purple;}
+我们使用`:link`这个伪类来定位所有还没有被访问过的链接。
+另外，我们也使用`:visited`来定位所有已经被访问过的链接。
+
+
+兼容性
+
+* IE7+
+
+* Firefox
+
+* Chrome
+
+* Safari
+
+* Opera
+
+**7. X+Y**
+ul + p {
+   color: red;
+}
+这个叫相邻选择器。它指挥选中指定元素的直接后继元素。上面那个例子就是选中了所有`ul`标签后面的第一段，并将它们的颜色都设置为红色。
+
+
+兼容性
+
+* IE7+
 
 * Firefox
 
