@@ -153,7 +153,7 @@ GOOD
 
 大概大家读知道“id”,“class”以及“descendant”选择器，并且整体都在使用它们，那么你正在错误拥有更大级别的灵活性的选择方式。下面提到的大部分选择器都是在CSS3标准下的，所以它们只能在相应最新版本的浏览器中才能生效，你完全应该把这些都记在你聪明的脑袋里面。
  
-**1. ***
+**1. ***  
 * {
   margin: 0;
   padding: 0;
@@ -178,7 +178,7 @@ GOOD
 
 * Opera
 
-**2. #X**
+**2. #X**  
 #container {
    width: 960px;
    margin: auto;
@@ -201,7 +201,7 @@ GOOD
 
 * Opera
 
-**3. .X**
+**3. .X**  
 .error {
   color: red;
 }
@@ -220,7 +220,7 @@ GOOD
 
 * Opera
 
-**4. X Y**
+**4. X Y**  
 li a {
   text-decoration: none;
 }
@@ -241,7 +241,7 @@ li a {
 
 * Opera
 
-**5. X**
+**5. X**  
 a { color: red; }
 ul { margin-left: 0; }
 如果你想定位页面上所有的某标签，不是通过`id`或者是&#8217;class&#8217;，这简单，直接使用类型选择器。
@@ -259,7 +259,7 @@ ul { margin-left: 0; }
 
 * Opera
 
-**6. X:visited 和 X:link**
+**6. X:visited 和 X:link**  
 a:link {color:red;}
 a:visited {color: purple;}
 我们使用`:link`这个伪类来定位所有还没有被访问过的链接。
@@ -278,11 +278,64 @@ a:visited {color: purple;}
 
 * Opera
 
-**7. X+Y**
+**7. X+Y**  
 ul + p {
    color: red;
 }
 这个叫相邻选择器。它指挥选中指定元素的直接后继元素。上面那个例子就是选中了所有`ul`标签后面的第一段，并将它们的颜色都设置为红色。
+
+
+兼容性
+
+* IE7+
+
+* Firefox
+
+* Chrome
+
+* Safari
+
+* Opera
+
+**8. X>Y**  
+div#container > ul {
+  border: 1px solid black;
+}
+`X Y`和`X > Y`的差别就是后面这个指挥选择它的直接子元素。看下面的例子：
+
+<div id="container">
+   <ul>
+      <li> List Item
+        <ul>
+           <li> Child </li>
+        </ul>
+      </li>
+      <li> List Item </li>
+      <li> List Item </li>
+      <li> List Item </li>
+   </ul>
+</div>
+`#container > ul`只会选中`id`为&#8217;container&#8217;的`div`下的所有直接`ul`元素。它不会定位到如第一个`li`下的`ul`元素。
+由于某些原因，使用子节点组合选择器会在性能上有许多的优势。事实上，当在javascript中使用`css`选择器时候是强烈建议这么做的。
+
+
+兼容性
+
+* IE7+
+
+* Firefox
+
+* Chrome
+
+* Safari
+
+* Opera
+
+**9. X ~ Y**  
+ul ~ p {
+  color: red;
+}
+兄弟节点组合选择器跟`X+Y`很相似，然后它又不是那么的严格。`ul + p`选择器只会选择紧挨跟着指定元素的那些元素。而这个选择器，会选择跟在目标元素后面的所有匹配的元素。
 
 
 兼容性
