@@ -3,12 +3,11 @@
 最基本的选择器是元素选择器(比如div),ID选择器(比如#header)还有类选择器(比如.tweet)。一些的不常见的选择器包括伪类选择器(:hover)，很多复杂的CSS3和正则选择器，比如：first-child，class ^= “grid-”。CSS选择器具有高效的继承性，引用Steve Souders的话， CSS选择器效率从高到低的排序如下：
 
 * **id选择器（#myid）**
-* 类选择器（.myclassname）
-* 标签选择器（div,h1,p）
-* 相邻选择器（h1+p）
-* 子选择器（ul > li）
-* 后代选择器（li a）
-* 通配符选择器（*）
-* 属性选择器（a[rel="external"]）
-
-* 伪类选择器（a:hover, li:nth-child）
+* **类选择器（.myclassname）**
+* **标签选择器（div,h1,p）**
+* **相邻选择器（h1+p）**
+* **子选择器（ul > li）**
+* **后代选择器（li a）**
+* **通配符选择器（*）**
+* **属性选择器（a[rel="external"]）**
+* **伪类选择器（a:hover, li:nth-child）**
