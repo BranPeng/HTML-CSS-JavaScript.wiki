@@ -153,7 +153,7 @@ GOOD
 
 大概大家读知道“id”,“class”以及“descendant”选择器，并且整体都在使用它们，那么你正在错误拥有更大级别的灵活性的选择方式。下面提到的大部分选择器都是在CSS3标准下的，所以它们只能在相应最新版本的浏览器中才能生效，你完全应该把这些都记在你聪明的脑袋里面。
  
-**1. ***
+### 1. *
 
 * {
   margin: 0;
@@ -180,7 +180,7 @@ GOOD
 * Opera
 
 
-**2. #X**  
+### 2. #X
 
 #container {
    width: 960px;
@@ -205,7 +205,7 @@ GOOD
 * Opera
 
 
-**3. .X**  
+### 3. .X
 
 .error {
   color: red;
@@ -226,7 +226,7 @@ GOOD
 * Opera
 
 
-**4. X Y**  
+### 4. X Y 
 
 li a {
   text-decoration: none;
@@ -249,7 +249,7 @@ li a {
 * Opera
 
 
-**5. X**  
+### 5. X
 
 a { color: red; }
 ul { margin-left: 0; }
@@ -269,7 +269,7 @@ ul { margin-left: 0; }
 * Opera
 
 
-**6. X:visited 和 X:link**  
+### 6. X:visited 和 X:link
 
 a:link {color:red;}
 a:visited {color: purple;}
@@ -290,7 +290,7 @@ a:visited {color: purple;}
 * Opera
 
 
-**7. X+Y**  
+### 7. X+Y
 
 ul + p {
    color: red;
@@ -311,7 +311,7 @@ ul + p {
 * Opera
 
 
-**8. X>Y** 
+### 8. X>Y
  
 div#container > ul {
   border: 1px solid black;
@@ -347,7 +347,7 @@ div#container > ul {
 * Opera
 
 
-**9. X ~ Y**  
+### 9. X ~ Y
 
 ul ~ p {
   color: red;
@@ -367,28 +367,29 @@ ul ~ p {
 
 * Opera
 
-10. X[title]
+
+### 10. X[title]
+
 a[title] {
   color: green;
 }
 这个叫属性选择器，上面的这个例子中，只会选择有title属性的元素。那些没有此属性的锚点标签将不会被这个代码修饰。那再想想如果你想更加具体的去筛选？那&#8230;
 
-
- 
-
 兼容性
 
-IE7+
+* IE7+
 
-Firefox
+* Firefox
 
-Chrome
+* Chrome
 
-Safari
+* Safari
 
-Opera
+* Opera
 
-11. X[href="foo"]
+
+### 11. X[href="foo"]
+
 a[href="http://strongme.cn"] {
   color: #1f6053; /* nettuts green */
 }
@@ -398,40 +399,42 @@ a[href="http://strongme.cn"] {
 
 这样可以用了，但是还是有点死，如果不是这个链接，而是类似的链接，那么这时就得用正则表达式了。
 
-
 兼容性
 
-IE7+
+* IE7+
 
-Firefox
+* Firefox
 
-Chrome
+* Chrome
 
-Safari
+* Safari
 
-Opera
+* Opera
 
-12. X[href*="strongme"]
+
+### 12. X[href*="strongme"]
+
 a[href*="strongme"] {
   color: #1f6053;
 }
 Tada,正是我们需要的，这样，就指定了`strongme`这个值必须出现在锚点标签的`href`属性中，不管是`strongme.cn`还是`strongme.com`还是`www.strongme.cn`都可以被选中。
 但是记得这是个很宽泛的表达方式。如果锚点标签指向的不是`strongme`相关的站点，如果要更加具体的限制的话，那就使用`^`和`$`，分别表示字符串的开始和结束。
 
-
 兼容性
 
-IE7+
+* IE7+
 
-Firefox
+* Firefox
 
-Chrome
+* Chrome
 
-Safari
+* Safari
 
-Opera
+* Opera
 
-13. X[href^="href"]
+
+### 13. X[href^="href"]
+
 a[href^="http"] {
    background: url(path/to/external/icon.png) no-repeat;
    padding-left: 10px;
@@ -443,39 +446,41 @@ a[href^="http"] {
 
 那如果我们想找到所有指向一张图片的锚点标签呢？那我们来使用下`&`字符。
 
-
 兼容性
 
-IE7+
+* IE7+
 
-Firefox
+* Firefox
 
-Chrome
+* Chrome
 
-Safari
+* Safari
 
-Opera
+* Opera
 
-14. X[href$=".jpg"]
+
+### 14. X[href$=".jpg"]
+
 a[href$=".jpg"] {
   color: red;
 }
 这次我们又使用了正则表达式`$`，表示字符串的结尾处。这段代码的意思就是去搜索所有的图片链接，或者其它链接是以`.jpg`结尾的。但是记住这种写法是不会对`gifs`和`pngs`起作用的。
 
-
 兼容性
 
-IE7+
+* IE7+
 
-Firefox
+* Firefox
 
-Chrome
+* Chrome
 
-Safari
+* Safari
 
-Opera
+* Opera
 
-15. X[data-*="foo"]
+
+### 15. X[data-*="foo"]
+
 a[data-filetype="image"] {
    color: red;
 }
@@ -496,21 +501,21 @@ a[data-filetype="image"] {
    color: red;
 }
  
-
-
 兼容性
 
-IE7+
+* IE7+
 
-Firefox
+* Firefox
 
-Chrome
+* Chrome
 
-Safari
+* Safari
 
-Opera
+* Opera
 
-16. X[foo~="bar"]
+
+### 16. X[foo~="bar"]
+
 a[data-info~="external"] {
    color: red;
 }
@@ -533,27 +538,30 @@ a[data-info~="external"] {
 a[data-info~="image"] {
   border: 1px solid black;
 }
-## 17. X:checked
+
+
+### 17. X:checked
 
 input[type=radio]:checked {
    border: 1px solid black;
 }
 上面这个伪类写法可以定位那些被选中的单选框和多选框，就是这么简单。
 
-
 兼容性
 
-IE9+
+* IE9+
 
-Firefox
+* Firefox
 
-Chrome
+* Chrome
 
-Safari
+* Safari
 
-Opera
+* Opera
 
-18. X:after
+
+### 18. X:after
+
 `before`和`after`这俩伪类。好像每天大家都能找到使用它们的创造性方法。它们会在被选中的标签周围生成一些内容。
 当使用`.clear-fix`技巧时许多属性都是第一次被使用到里面的。
 
@@ -577,17 +585,19 @@ Opera
 
 兼容性
 
-IE8+
+* IE8+
 
-Firefox
+* Firefox
 
-Chrome
+* Chrome
 
-Safari
+* Safari
 
-Opera
+* Opera
 
-19. X:hover
+
+### 19. X:hover
+
 div:hover {
   background: #e3e3e3;
 }
@@ -606,15 +616,17 @@ a:hover {
 
 IE6+(IE6只能在锚点标签上起作用)
 
-Firefox
+* Firefox
 
-Chrome
+* Chrome
 
-Safari
+* Safari
 
-Opera
+* Opera
 
-20. X:not(selector)
+
+### 20. X:not(selector)
+
 div:not(#container) {
    color: blue;
 }
@@ -626,21 +638,21 @@ div:not(#container) {
   color: green;
 }
  
-
-
 兼容性
 
-IE9+
+* IE9+
 
-Firefox
+* Firefox
 
-Chrome
+* Chrome
 
-Safari
+* Safari
 
-Opera
+* Opera
 
-21. X::pseudoElement
+
+### 21. X::pseudoElement
+
 p::first-line {
   font-weight: bold;
   font-size:1.2em;
@@ -672,22 +684,21 @@ p::first-line {
 
 为了兼容性，之前旧版浏览器也会兼容单冒号的写法，例如`:first-line`,`:first-letter`,`:before`,`:after`.但是这个兼容对新介绍的特性不起作用。
 
- 
-
-
 兼容性
 
-IE6+
+* IE6+
 
-Firefox
+* Firefox
 
-Chrome
+* Chrome
 
-Safari
+* Safari
 
-Opera
+* Opera
 
-22. X:nth-child(n)
+
+### 22. X:nth-child(n)
+
 li:nth-child(3) {
    color: red;
 }
@@ -697,18 +708,19 @@ li:nth-child(3) {
 
 我们甚至可以获取到由变量名定义的个数个子标签。例如我们可以用`li:nth-child(4n)`去每隔3个元素获取一次标签。
 
-
 兼容性
 
-IE9+
+* IE9+
 
-Firefox3.5+
+* Firefox3.5+
 
-Chrome
+* Chrome
 
-Safari
+* Safari
 
-23. X:nth-last-child(n)
+
+### 23. X:nth-last-child(n)
+
 li:nth-last-child(2) {
    color: red;
 }
@@ -716,20 +728,21 @@ li:nth-last-child(2) {
 
 这个技巧可以很正确的代替第16个TIP，不同的就是它是从结尾处开始的，倒回去的。
 
-
 兼容性
 
-IE9+
+* IE9+
 
-Firefox3.5+
+* Firefox3.5+
 
-Chrome
+* Chrome
 
-Safari
+* Safari
 
-Opera
+* Opera
 
-24. X:nth-of-type(n)
+
+### 24. X:nth-of-type(n)
+
 ul:nth-of-type(3) {
    border: 1px solid black;
 }
@@ -737,18 +750,19 @@ ul:nth-of-type(3) {
 
 想象一下有5个`ul`标签。如果你只想对其中的第三个进行修饰，而且你也不想使用`id`属性，那你就可以使用`nth-of-type(n)`伪类来实现了，上面的那个代码，只有第三个`ul`标签会被设置边框。
 
-
 兼容性
 
-IE9+
+* IE9+
 
-Firefox3.5+
+* Firefox3.5+
 
-Chrome
+* Chrome
 
-Safari
+* Safari
 
-25. X:nth-last-of-type(n)
+
+### 25. X:nth-last-of-type(n)
+
 ul:nth-last-of-type(3) {
    border: 1px solid black;
 }
@@ -756,17 +770,19 @@ ul:nth-last-of-type(3) {
 
 兼容性
 
-IE9+
+* IE9+
 
-Firefox3.5+
+* Firefox3.5+
 
-Chrome
+* Chrome
 
-Safari
+* Safari
 
-Opera
+* Opera
 
-26. X:first-child
+
+### 26. X:first-child
+
 ul li:first-child {
    border-top: none;
 }
@@ -777,17 +793,19 @@ ul li:first-child {
 
 兼容性
 
-IE7+
+* IE7+
 
-Firefox
+* Firefox
 
-Chrome
+* Chrome
 
-Safari
+* Safari
 
-Opera
+* Opera
 
-27. X:last-child
+
+### 27. X:last-child
+
 ul > li:last-child {
    color: green;
 }
@@ -817,4 +835,141 @@ li {
  border-top: 1px solid #3c3c3c;
 }
 上面的代码将设置背景色，移除浏览器默认的内边距，为每个`li`设置边框以凸显一定的深度。
+
+兼容性
+
+* IE9+
+
+* Firefox
+
+* Chrome
+
+* Safari
+
+* Opera
+
+
+### 28. X:only-child
+
+div p:only-child {
+   color: red;
+}
+说实话，你会发现你几乎都不会用到这个伪类。然而，它是可用的，有会需要它的。
+
+它允许你获取到那些只有一个子标签的父标签。就像上面那段代码，只有一个段落标签的`div`才被着色。
+
+<div><p> My paragraph here. </p></div>
+
+<div>
+   <p> Two paragraphs total. </p>
+   <p> Two paragraphs total. </p>
+</div>
+上面例子中，第二个`div`不会被选中。一旦第一个`div`有了多个子段落，那这个就不再起作用了。
+
+
+ 
+
+兼容性
+
+* IE9+
+
+* Firefox
+
+* Chrome
+
+* Safari
+
+* Opera
+
+
+### 29. X:only-of-type
+
+li:only-of-type {
+   font-weight: bold;
+}
+结构性伪类可以用的很聪明。它会定位某标签只有一个子标签的目标。设想你想获取到只有一个子标签的`ul`标签？
+
+使用`ul li`会选中所有`li`标签。这时候就要使用`only-of-type`了。
+
+ul > li:only-of-type {
+   font-weight: bold;
+}
+ 
+
+
+兼容性
+
+* IE9+
+
+* Firefox 3.5+
+
+* Chrome
+
+* Safari
+
+* Opera
+
+ 
+
+### 30. X:first-of-type `first-of-type`
+
+伪类可以选择指定标签的第一个兄弟标签。
+
+测试
+
+<div>
+   <p> My paragraph here. </p>
+   <ul>
+      <li> List Item 1 </li>
+      <li> List Item 2 </li>
+   </ul>
+
+   <ul>
+      <li> List Item 3 </li>
+      <li> List Item 4 </li>
+   </ul>   
+</div>
+来你把List Item 2取出来，如果你已经取出来或者是放弃了，来继续。
+
+解决办法1
+办法很多，我们看一些比较方便的。首先是`first-of-type`。
+
+ul:first-of-type > li:nth-child(2) {
+   font-weight: bold;
+}
+找到第一个`ul`标签，然后找到直接子标签`li`，然后找到第二个子节点。
+解决办法2
+另一个解决办法就是邻近选择器。
+
+p + ul li:last-child {
+   font-weight: bold;
+}
+这种情况下，找到`p`下的直接`ul`标签，然后找到它的最后一个直接子标签。
+
+解决办法3
+我们可以随便玩耍这些选择器。来看看：
+
+ul:first-of-type li:nth-last-child(1) {
+   font-weight: bold;   
+}
+先获取到页面上第一个`ul`标签，然后找到最后一个子标签。
+
+
+兼容性
+
+* IE9+
+
+* Firefox 3.5+
+
+* Chrome
+
+* Safari
+
+* Opera
+
+
+结论
+如果你想向旧版本浏览器妥协，比如IE6，那你用这些新的选择器的时候还是得小心点。但别别让IE6组织你去学这些新的技能。那你就对自己太残忍了。记得多查查[兼容性列表](http://www.quirksmode.org/css/contents.html)，或者使用[Dean Edward's excellent IE9.js script ](http://code.google.com/p/ie7-js/)来让你的浏览器具有这些特性。
+
+第二个，使用向jQuery的时候，尽量使用原生的CSS3选择器。可能 活让你的代码跑的很快。这样选择器引擎就可以使用浏览器原生解析器，而不是选择器自己的。
 
